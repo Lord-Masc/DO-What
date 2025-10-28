@@ -1,0 +1,11 @@
+package com.example.samachar.domain.repository
+
+import com.example.samachar.domain.model.Article
+import kotlinx.coroutines.flow.Flow
+import androidx.paging.PagingData
+
+interface NewsRepository {
+    fun getNews(sources: List<String>): Flow<PagingData<Article>>
+
+    fun searchNews(searchQuery: String, sources: List<String>): Flow<PagingData<Article>>
+}

@@ -1,0 +1,23 @@
+package com.example.wishlist.Data
+
+import kotlinx.coroutines.flow.Flow
+
+class WishRepository(private val wishDao: WishDao) {
+    suspend fun addWish(wish: Wish){
+        wishDao.addWish(wish)
+    }
+
+    fun getWishes(): Flow<List<Wish>> = wishDao.getAllWishes()
+
+    fun getWishesById(id: Long):Flow<Wish> {
+        return wishDao.getWishById(id)
+    }
+
+    suspend fun updateWishes(wish: Wish){
+        wishDao.updateWish(wish)
+    }
+
+    suspend fun deleteWish(wish: Wish){
+        wishDao.deleteWish(wish)
+    }
+}
